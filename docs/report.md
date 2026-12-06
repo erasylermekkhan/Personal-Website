@@ -1,7 +1,7 @@
 # 01_Report: Vibe-Coded Personal Website
 
 Software Engineering, TSIS #01. Author: Yermekkhan Yerasyl, KBTU, School of Information Technology and Engineering, Information Systems (2024–2028).
-Public URL: TODO `https://<id>.freedev.app` · Final commit: TODO · Launch date: TODO
+Public URL: https://yerasyl24b031754.freedev.app · Final commit: see `04_Demo.txt` (tag `v1.0`) · Launch date: 2026-12-06
 AI tools used: Claude Code (desktop app), model Claude Opus 5.5 (`claude-opus-5-5`).
 
 ---
@@ -223,17 +223,17 @@ Manual and deployed tests (fill in Result and Evidence):
 | MT-01 | Navigation | Click every nav link on every page in en | Correct page, current item highlighted | TODO | screenshot |
 | MT-02 | Language switching | On Education (en) click Қазақша, then Русский | Same page in kk, then ru | TODO | |
 | MT-03 | Language memory | Choose kk, open root URL in new tab | Kazakh home opens | TODO | |
-| MT-04 | Mobile layout | DevTools 375×812 and a real phone, all pages | No horizontal scroll, menu works | TODO | |
-| MT-05 | Form validation | Submit empty form in each language | Errors in that language, focus on first error | TODO | |
+| MT-04 | Mobile layout | DevTools 375×812 and a real phone, all pages | No horizontal scroll, menu works | Emulated 375×812 on live site: pass (page width 375 = viewport). Real phone: TODO | screenshot /en/projects.html |
+| MT-05 | Form validation | Submit empty form in each language | Errors in that language, focus on first error | ru: pass (errors in Russian, focus on name field). kk, en: TODO | |
 | MT-06 | Form success | Valid name + message | Mail app opens with subject and text | TODO | |
 | MT-07 | Keyboard | Tab through Home | Skip link first, visible focus everywhere | TODO | |
 | MT-08 | Accessibility audit | Lighthouse Accessibility on 3 pages | Score ≥ 90 | TODO | |
 | MT-09 | Browsers | Chrome, Firefox, Edge (+ Safari/phone if possible) | Same look and behaviour | TODO | |
 | MT-10 | Reduced motion | OS "reduce motion" on | No animation | TODO | |
-| DT-01 | HTTPS | Open `http://<subdomain>/` | Redirects to `https://`, valid certificate | TODO | |
-| DT-02 | Deployed Kazakh text | Open /kk/ pages on the public URL | ә, ғ, қ, ң, ө, ұ, ү, і display correctly | TODO | |
-| DT-03 | 404 | Open `/no-such-page` | Custom 404 with link home | TODO | |
-| DT-04 | Assets | DevTools Network on every page | No 404 for CSS/JS | TODO | |
+| DT-01 | HTTPS | Open `http://<subdomain>/kk/education.html` | Redirects to `https://`, valid certificate | Pass (2026-12-06) | Browser ended on https:// URL; no certificate warning |
+| DT-02 | Deployed Kazakh text | Open /kk/ pages on the public URL | ә, ғ, қ, ң, ө, ұ, ү, і display correctly | Pass (2026-12-06) | All 8 letters found in /kk/index.html; screenshot of /kk/education.html; server sends `charset=UTF-8` |
+| DT-03 | 404 | Open `/no-such-page` | Custom 404 with link home | Pass (2026-12-06) | HTTP status 404, page "Page not found" with "Back to home" |
+| DT-04 | Assets | Fetch every page and asset on the public URL | No 404 for pages, CSS, JS | Pass (2026-12-06) | 18 language pages + style.css + main.js + root + 404 all HTTP 200 with correct `lang`; CSP and other headers present |
 | UT-01 | User test with another person | TODO name/initials gives 3 tasks: find subjects, switch to Kazakh, send message | Completes without help | TODO | notes |
 
 ### Traceability
@@ -257,7 +257,7 @@ Manual and deployed tests (fill in Result and Evidence):
 | HTTPS | `.htaccess` redirects HTTP → HTTPS; certificate from InfinityFree (DT-01) |
 | Input validation | Form length checks in JS; nothing is sent to the server, so no server-side injection surface |
 | Output encoding | All content passes through `esc()`; links limited to http(s)/mailto by `safeUrl()` |
-| Headers | CSP `default-src 'self'`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` (if `mod_headers` is enabled on the host — verify with DevTools) |
+| Headers | CSP `default-src 'self'`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` (confirmed on the live site, DT-04) |
 | Secrets | None in code; `.gitignore` excludes `.env`; AT-12 scans for them |
 | Authentication | Not implemented (DD-04) |
 | Graceful failure | Works without JS; custom 404; root page has plain links if the redirect fails |
@@ -278,11 +278,11 @@ See `03_AI_Evidence` (`docs/ai-evidence/ai-log.md`).
 ## T8. Deployment and launch
 | Field | Value |
 |---|---|
-| Public URL | TODO |
-| Final commit | TODO |
+| Public URL | https://yerasyl24b031754.freedev.app |
+| Final commit | see `04_Demo.txt` |
 | Release tag | `v1.0` |
-| Launch date | TODO |
-| Hosting limitations | InfinityFree free plan: daily hit limits, no SLA, possible suspension for inactivity, `mod_headers` support to verify |
+| Launch date | 2026-12-06 |
+| Hosting limitations | InfinityFree free plan: daily hit limits, no SLA, possible suspension for inactivity, `mod_headers` works (CSP header confirmed on the live site); new subdomain took a few minutes to start serving |
 | Screenshots | TODO: desktop and mobile, each language |
 
 ### Reflection (400–600 words, written by the author)
