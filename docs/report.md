@@ -223,7 +223,7 @@ Manual and deployed tests (fill in Result and Evidence):
 |---|---|---|---|---|---|
 | MT-01 | Navigation | Click every nav link on every page in en | Correct page, current item highlighted | TODO | screenshot |
 | MT-02 | Language switching | On Education (en) click Қазақша, then Русский | Same page in kk, then ru | TODO | |
-| MT-03 | Language memory | Choose kk, open root URL in new tab | Kazakh home opens | TODO | |
+| MT-03 | Language memory | Choose a language in the switcher, open a 404 page, then the root URL | Home in the chosen language | Pass on live site after v1.1 (chose ru → /no-such-page → / opened /ru/index.html) | localStorage `lang=ru` |
 | MT-04 | Mobile layout | DevTools 375×812 and a real phone, all pages | No horizontal scroll, menu works | Emulated 375×812 on live site: pass (page width 375 = viewport). Real phone: TODO | screenshot /en/projects.html |
 | MT-05 | Form validation | Submit empty form in each language | Errors in that language, focus on first error | ru: pass (errors in Russian, focus on name field). kk, en: TODO | |
 | MT-06 | Form success | Valid name + message | Mail app opens with subject and text | TODO | |
@@ -289,7 +289,7 @@ See `03_AI_Evidence` (`docs/ai-evidence/ai-log.md`).
 | Final commit | see `04_Demo.txt` |
 | Release tag | `v1.0` |
 | Launch date | 2026-12-06 |
-| Hosting limitations | InfinityFree free plan: daily hit limits, no SLA, possible suspension for inactivity, `mod_headers` works (CSP header confirmed on the live site); new subdomain took a few minutes to start serving |
+| Hosting limitations | InfinityFree free plan: daily hit limits, no SLA, possible suspension for inactivity, `mod_headers` works (CSP and HSTS confirmed on the live site, also on 404); new subdomain took a few minutes to start serving; after re-upload the browser may use cached old CSS/JS until a hard refresh (assets have no version in the file name) |
 | Screenshots | TODO: desktop and mobile, each language |
 
 ### Reflection (400–600 words, written by the author)
