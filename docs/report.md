@@ -1,0 +1,289 @@
+# 01_Report: Vibe-Coded Personal Website
+
+Software Engineering, TSIS #01. Author: Yermekkhan Yerasyl, KBTU, School of Information Technology and Engineering, Information Systems (2024–2028).
+Public URL: TODO `https://<id>.freedev.app` · Final commit: TODO · Launch date: TODO
+AI tools used: Claude Code (desktop app), model Claude Opus 5.5 (`claude-opus-5-5`).
+
+---
+
+## T1. Requirements baseline and Agile plan
+
+### Audience and goals
+| Audience | Goal on the site |
+|---|---|
+| Teachers and TAs of KBTU | Check education, subjects and projects; assess the engineering process |
+| Internship recruiters | Understand skills, projects and how to contact the author |
+| Classmates, friends, family (kk/ru speakers) | Read about interests and achievements in their own language |
+
+### Scope
+In scope: a static five-page website (Home, Education, Activities, Projects, Contact) plus a 404 page, each in Kazakh,
+Russian and English; responsive layout; contact form that hands off to the visitor's mail app; HTTPS hosting on an
+InfinityFree free subdomain.
+
+Exclusions: authentication and private areas (optional in the brief; excluded to avoid a weak login — see risk R-04),
+blog, comments, server-side storage, analytics, paid hosting or domain.
+
+### Constraints
+- Free InfinityFree hosting only (PHP/Apache, no Node runtime, `mail()` limited) → static HTML.
+- No paid AI subscriptions; deadline 06 Dec 2026 23:59.
+- Individual work; all content must be truthful and approved for publication by the author.
+
+### Risks
+| ID | Risk | Mitigation |
+|---|---|---|
+| R-01 | Oversharing personal data | Privacy classification (T2), check AT-12 scans for phone/IIN/secrets |
+| R-02 | AI invents achievements or subjects | Content only from the author; `TODO` markers; check AT-02 blocks release while placeholders remain |
+| R-03 | Poor Kazakh translation | Author reviews every kk string; consistent glossary |
+| R-04 | Insecure cosmetic login | No login implemented (excluded) |
+| R-05 | Free host downtime or file loss | Source in Git repository; `dist/` rebuildable with one command |
+| R-06 | Missing deadline | Two short iterations; automated tests make re-checks fast |
+
+### Functional requirements
+| ID | Requirement |
+|---|---|
+| FR-01 | The site shall have a Home page with a short introduction and a visible language selector. |
+| FR-02 | The site shall present education: KBTU, major and previous high school. |
+| FR-03 | The site shall list completed subjects with a one-sentence accurate description each. |
+| FR-04 | The site shall present hobbies, achievements and extracurricular activities. |
+| FR-05 | The site shall present projects and skills, with links only when safe to publish. |
+| FR-06 | The site shall present future study or career plans. |
+| FR-07 | The site shall offer contact options: e-mail, professional links and a contact form with validation. |
+| FR-08 | Every main page shall exist in Kazakh, Russian and English, and the visitor can switch language on every page, staying on the same page. |
+| FR-09 | The root address shall send the visitor to their saved or browser language (fallback English). |
+| FR-10 | A short privacy statement shall be reachable from every page (footer link). |
+| FR-11 | Unknown addresses shall show a custom 404 page with a way back home. |
+
+### Non-functional requirements
+| ID | Category | Requirement (measurable) |
+|---|---|---|
+| NFR-01 | Responsiveness | Layout works without horizontal scrolling from 320 px to 1920 px wide; mobile menu below 768 px. |
+| NFR-02 | Usability | Any page is reachable from any other page in one click; current page is highlighted. |
+| NFR-03 | Accessibility | WCAG 2.1 AA basics: one `h1` per page, skip link, labels for form fields, alt text, visible focus, contrast ≥ 4.5:1, reduced-motion support. |
+| NFR-04 | Privacy | No cookies, analytics or third-party requests; no phone, address, IIN, grades or documents published. |
+| NFR-05 | Security | HTTPS enforced; security headers (CSP, nosniff, frame-ancestors); all content HTML-escaped; only http(s)/mailto links. |
+| NFR-06 | Performance | Each page < 50 KB total transfer without photos; no external fonts or frameworks; Lighthouse Performance ≥ 90 on mobile. |
+| NFR-07 | Maintainability | All text in `content/*.json`; one build command; automated checks; no dependencies. |
+| NFR-08 | Internationalisation | Correct `lang` attribute per page, UTF-8, Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) display correctly on the deployed site. |
+
+### User stories and acceptance criteria
+**US-01** As a teacher, I want to see the student's education on one page, so that I can check KBTU, major and school.
+- AC-01 Given I am on any page, When I click "Education", Then I see KBTU, the major and the previous high school.
+- AC-02 Given I am on Education, When I scroll, Then I see at least three completed subjects with descriptions.
+
+**US-02** As a Kazakh-speaking visitor, I want to read the site in Kazakh, so that I understand everything.
+- AC-03 Given I am on any page in another language, When I click "Қазақша", Then the same page opens in Kazakh with Kazakh navigation, buttons and title.
+- AC-04 Given I chose Kazakh before, When I open the root address again, Then I land on the Kazakh home page.
+
+**US-03** As a mobile visitor, I want a readable layout and menu on my phone, so that I can browse without zooming.
+- AC-05 Given a 375 px wide screen, When I open any page, Then there is no horizontal scroll and a "Menu" button opens the navigation.
+
+**US-04** As a recruiter, I want to see projects and skills, so that I can judge the student's experience.
+- AC-06 Given I am on Projects, When the page loads, Then I see a skills list and at least one project with a description.
+
+**US-05** As a visitor, I want to send a message easily, so that I can contact the author.
+- AC-07 Given I am on Contact, When I submit an empty or too short name or message, Then I see an error in the page language next to the field.
+- AC-08 Given valid input, When I press the button, Then my e-mail app opens with the subject and message filled in.
+
+**US-06** As a privacy-aware visitor, I want to know what data the site collects, so that I feel safe.
+- AC-09 Given I am on any page, When I click "Privacy" in the footer, Then I see the privacy statement in my language.
+
+**US-07** As a keyboard or screen-reader user, I want to navigate without a mouse, so that the site is accessible to me.
+- AC-10 Given I press Tab on any page, Then the first element is "Skip to main content" and focus is always visible.
+
+**US-08** As a visitor who mistypes an address, I want a helpful error page, so that I do not get lost.
+- AC-11 Given a non-existent URL, When it opens, Then a 404 page with a link home is shown over HTTPS.
+
+### Backlog and iterations
+| Priority | Item | Stories | Iteration |
+|---|---|---|---|
+| 1 | Content model in three languages + build script | US-01, US-02 | 1 |
+| 2 | Page templates, navigation, language switcher, root redirect | US-01, US-02 | 1 |
+| 3 | Responsive CSS, mobile menu | US-03 | 1 |
+| 4 | Automated checks AT-01…AT-13 | all | 1 |
+| 5 | Real content, translations reviewed by author | US-01, US-04, US-06 | 2 |
+| 6 | Contact form validation, privacy statement | US-05, US-06 | 1 |
+| 7 | Accessibility pass (skip link, focus, reduced motion) | US-07 | 1 |
+| 8 | Deployment to InfinityFree, HTTPS, 404 | US-08 | 2 |
+| 9 | Manual user test with another person, fixes | all | 2 |
+| 10 | Photo (optional), extra animations | — | backlog |
+
+### Checkpoint log
+| Checkpoint | Date | Feedback | What changed |
+|---|---|---|---|
+| #01 Requirements | TODO | TODO | TODO |
+| #02 Design | TODO | TODO | TODO |
+| #03 Prototype | TODO | TODO | TODO |
+| #04 Quality | TODO | TODO | TODO |
+| #05 Launch | TODO | TODO | TODO |
+
+---
+
+## T2. Content, privacy and ethics
+
+### Content inventory
+| Item | kk | ru | en | Source / owner | Classification |
+|---|---|---|---|---|---|
+| Name, role | ✓ | ✓ | ✓ | Author | Public |
+| Introduction, plans | ✓ | ✓ | ✓ | Author | Public |
+| KBTU, major, years | ✓ | ✓ | ✓ | Author | Public |
+| High school (KTL, Taraz), graduation year | ✓ | ✓ | ✓ | Author | Public (city only, no address) |
+| Completed subjects | ✓ | ✓ | ✓ | Author (KBTU curriculum) | Public, no grades |
+| Hobbies (football, video games), BeeOne IT hackathon participation | ✓ | ✓ | ✓ | Author | Public |
+| Projects (GolangSIS, this website), GitHub profile link | ✓ | ✓ | ✓ | Author's public GitHub repositories (checked: HTTP 200) | Public |
+| Contact e-mail y_yermekkhan@kbtu.kz | ✓ | ✓ | ✓ | Author | Public (university e-mail, not personal) |
+| Photo | — | — | — | — | Omitted (author's choice) |
+| Icons, fonts, images by others | — | — | — | none used | — |
+| Phone, home address, IIN, grades, documents | — | — | — | — | Omitted |
+| Information about other people | — | — | — | — | Omitted (no permission needed) |
+
+### Privacy and ethical risk assessment
+- **Oversharing.** Only data classified Public is in `content/*.json`. Check AT-12 searches the source for phone numbers, 12-digit IDs and secrets before every release.
+- **Copyright.** All text is written by the author; no third-party images, fonts or icons are used. The code is MIT; text and photos stay © author.
+- **False claims.** The AI assistant was instructed not to invent achievements; it left `TODO` markers instead, and AT-02 fails while any remain. Every claim was checked by the author.
+- **Bias in generated text.** AI-drafted wording was reviewed for exaggeration ("expert", "passionate") and gendered or culturally loaded phrasing; translations were checked by the author.
+- **Account security.** Hosting, e-mail and Git accounts use unique passwords and 2FA where available; no credentials are stored in the repository (AT-12, `.gitignore`).
+- **Contact method.** A public study e-mail plus a form that opens the visitor's mail app. No phone number, no server-side storage of messages.
+
+---
+
+## T3. Software design and UML
+
+- Sitemap: `docs/diagrams/sitemap.mmd`
+- Sequence diagram (language selection and switching): `docs/diagrams/sequence-language-switch.mmd`
+- Component diagram (build time and run time): `docs/diagrams/component-diagram.mmd`
+
+### Wireframes (low fidelity)
+```
+DESKTOP (≥ 768 px)                                  MOBILE (< 768 px)
++------------------------------------------------+  +---------------------------+
+| Name / role        Home Edu Act Proj Contact   |  | Name / role      [Menu]   |
+|                               [ҚАЗ] [РУС] [EN] |  +---------------------------+
++------------------------------------------------+  | (menu opens: pages,       |
+|  H1 Hi, I am ...                               |  |  then ҚАЗ  РУС  EN)       |
+|  lead paragraph                                |  +---------------------------+
+|  [See my projects] [Get in touch]              |  | H1 Hi, I am ...           |
+|                                                |  | lead paragraph            |
+|  H2 Plans                                      |  | [Projects] [Contact]      |
+|  | timeline item                               |  | H2 Plans                  |
+|  | timeline item                               |  | | item                    |
+|  cards in 2 columns on Education/Projects      |  | cards in 1 column         |
++------------------------------------------------+  +---------------------------+
+| footer: course note · Privacy                  |  | footer · Privacy          |
++------------------------------------------------+  +---------------------------+
+```
+
+### Architecture
+A static site generator written in plain Node.js (`build.js`, ~200 lines, no dependencies) reads three JSON content
+files and writes 15 language pages + 3 localised 404 pages + a root page + a site-wide 404 into `dist/`.
+`dist/` is uploaded to InfinityFree. At run time there is no server code: Apache serves files, `.htaccess`
+forces HTTPS and sets headers, and `main.js` adds the mobile menu, scroll animation and form validation.
+
+- **Page structure:** shared layout (header with brand, nav, language list; main; footer) + one body template per page.
+- **Navigation:** five links in the header on every page, current page marked with `aria-current="page"`.
+- **Language switching:** each language has its own folder (`/kk/`, `/ru/`, `/en/`) with the same file names, so the switcher simply links `../<other>/<same page>.html`. The root page picks a language from `localStorage` or the browser.
+- **Storage:** only `localStorage["lang"]`. No cookies, no database. The contact form uses `mailto:`.
+
+### Design decisions and trade-offs
+| ID | Decision | Alternatives | Trade-off |
+|---|---|---|---|
+| DD-01 | Pre-built static pages per language instead of client-side translation with JS | One HTML + JS that swaps text | + correct `lang`, title and meta per page, works without JS, search engines index all languages; − 15 files to upload, need a build step |
+| DD-02 | No CSS framework, one hand-written CSS file | Bootstrap / Tailwind | + tiny pages, no unused CSS, no third-party request, full control of focus and contrast; − more CSS to write by hand |
+| DD-03 | Contact form via `mailto:` instead of PHP `mail()` | PHP form on InfinityFree | + no stored personal data, no spam endpoint, no secrets; − depends on the visitor having a mail app (address is also shown as a fallback) |
+| DD-04 | No login / private area | PHP session login | + no credential risk (R-04); − cannot show private photos (none are needed) |
+
+### Reuse and licences
+No third-party code, fonts, icons or images are used. System font stack only. Own code is MIT-licensed (`LICENSE`).
+Reused knowledge: Mermaid syntax for diagrams (documentation only, not shipped).
+
+---
+
+## T4. Vibe-coded implementation
+- Initial prompt and first usable output: `docs/ai-evidence/ai-log.md`, exchange E-01.
+- Repository: TODO link. Meaningful commits per iteration (see `git log`).
+- `README.md` and `AGENTS.md` describe scope, commands, conventions and acceptance criteria.
+- Clean-up after generation: no dependencies to remove; placeholders are marked `TODO` and blocked by AT-02;
+  no secrets (AT-12); fabricated content: none, all personal facts supplied by the author.
+
+## T5. Three-language experience
+- All visible strings, including navigation, buttons, form labels, validation messages, page titles and meta descriptions, are in `content/<lang>.json` (AT-01 checks identical structure, AT-11 checks validation messages).
+- Language switcher on every main page, keeping the visitor on the same page (AT-08).
+- `<html lang>`, `hreflang` alternates, UTF-8 meta and `AddDefaultCharset UTF-8` (AT-04).
+- Translations reviewed by the author: TODO date. Glossary: Білім / Образование / Education; Белсенділік / Активности / Activities; Жобалар / Проекты / Projects; Байланыс / Контакты / Contact.
+
+---
+
+## T6. Testing, security and quality
+
+### Tests
+Automated (`node tests/check.js`): AT-01 … AT-13 (see the script for exact checks).
+
+Manual and deployed tests (fill in Result and Evidence):
+| ID | Test | Steps | Expected | Result | Evidence |
+|---|---|---|---|---|---|
+| MT-01 | Navigation | Click every nav link on every page in en | Correct page, current item highlighted | TODO | screenshot |
+| MT-02 | Language switching | On Education (en) click Қазақша, then Русский | Same page in kk, then ru | TODO | |
+| MT-03 | Language memory | Choose kk, open root URL in new tab | Kazakh home opens | TODO | |
+| MT-04 | Mobile layout | DevTools 375×812 and a real phone, all pages | No horizontal scroll, menu works | TODO | |
+| MT-05 | Form validation | Submit empty form in each language | Errors in that language, focus on first error | TODO | |
+| MT-06 | Form success | Valid name + message | Mail app opens with subject and text | TODO | |
+| MT-07 | Keyboard | Tab through Home | Skip link first, visible focus everywhere | TODO | |
+| MT-08 | Accessibility audit | Lighthouse Accessibility on 3 pages | Score ≥ 90 | TODO | |
+| MT-09 | Browsers | Chrome, Firefox, Edge (+ Safari/phone if possible) | Same look and behaviour | TODO | |
+| MT-10 | Reduced motion | OS "reduce motion" on | No animation | TODO | |
+| DT-01 | HTTPS | Open `http://<subdomain>/` | Redirects to `https://`, valid certificate | TODO | |
+| DT-02 | Deployed Kazakh text | Open /kk/ pages on the public URL | ә, ғ, қ, ң, ө, ұ, ү, і display correctly | TODO | |
+| DT-03 | 404 | Open `/no-such-page` | Custom 404 with link home | TODO | |
+| DT-04 | Assets | DevTools Network on every page | No 404 for CSS/JS | TODO | |
+| UT-01 | User test with another person | TODO name/initials gives 3 tasks: find subjects, switch to Kazakh, send message | Completes without help | TODO | notes |
+
+### Traceability
+| AC | Requirement | Test(s) | Result |
+|---|---|---|---|
+| AC-01 | FR-02, NFR-02 | AT-09, MT-01 | TODO |
+| AC-02 | FR-03 | AT-02, MT-01 | TODO |
+| AC-03 | FR-08, NFR-08 | AT-01, AT-04, AT-08, MT-02, DT-02 | TODO |
+| AC-04 | FR-09 | MT-03 | TODO |
+| AC-05 | NFR-01 | AT-10, MT-04 | TODO |
+| AC-06 | FR-05 | AT-13, MT-01 | TODO |
+| AC-07 | FR-07, NFR-03 | AT-11, MT-05 | TODO |
+| AC-08 | FR-07 | MT-06 | TODO |
+| AC-09 | FR-10, NFR-04 | AT-07, MT-01 | TODO |
+| AC-10 | NFR-03 | AT-05, AT-06, MT-07, MT-08 | TODO |
+| AC-11 | FR-11, NFR-05 | AT-07, DT-01, DT-03 | TODO |
+
+### Security and dependability review
+| Area | Status |
+|---|---|
+| HTTPS | `.htaccess` redirects HTTP → HTTPS; certificate from InfinityFree (DT-01) |
+| Input validation | Form length checks in JS; nothing is sent to the server, so no server-side injection surface |
+| Output encoding | All content passes through `esc()`; links limited to http(s)/mailto by `safeUrl()` |
+| Headers | CSP `default-src 'self'`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` (if `mod_headers` is enabled on the host — verify with DevTools) |
+| Secrets | None in code; `.gitignore` excludes `.env`; AT-12 scans for them |
+| Authentication | Not implemented (DD-04) |
+| Graceful failure | Works without JS; custom 404; root page has plain links if the redirect fails |
+| Backup | Source in Git repository + release tag; `dist/` rebuilt with one command |
+
+### Defects found and corrected
+| ID | Defect | Found by | Fix |
+|---|---|---|---|
+| D-01 | With JavaScript off, the mobile navigation was hidden and the Menu button did nothing | Code review during iteration 1 | Navigation hidden only when `.js` class is present (`style.css`) |
+| D-02 | On 768–1100 px screens the Russian menu wrapped unevenly ("Контакты" alone on a second line, languages stacked) | Browser check of /ru/ pages | From 768 px the navigation takes a full row under the name; pages left, languages right (`style.css`) |
+| D-03 | Empty Achievements / Extracurricular sections would show headings with no items | Content review | `build.js` skips a section when its list is empty |
+
+---
+
+## T7. AI workflow and agentic review
+See `03_AI_Evidence` (`docs/ai-evidence/ai-log.md`).
+
+## T8. Deployment and launch
+| Field | Value |
+|---|---|
+| Public URL | TODO |
+| Final commit | TODO |
+| Release tag | `v1.0` |
+| Launch date | TODO |
+| Hosting limitations | InfinityFree free plan: daily hit limits, no SLA, possible suspension for inactivity, `mod_headers` support to verify |
+| Screenshots | TODO: desktop and mobile, each language |
+
+### Reflection (400–600 words, written by the author)
+TODO

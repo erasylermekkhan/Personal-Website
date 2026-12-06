@@ -1,0 +1,11 @@
+%% T3: sitemap. Every page exists in kk, ru and en; the language switcher links to the same page in the other languages.
+flowchart TD
+    Root["/ (language picker + redirect)"] --> KK["/kk/"] & RU["/ru/"] & EN["/en/"]
+    EN --> Home["index.html<br/>intro, plans"]
+    EN --> Edu["education.html<br/>KBTU, major, school, subjects"]
+    EN --> Act["activities.html<br/>hobbies, achievements, extracurricular"]
+    EN --> Proj["projects.html<br/>skills, projects"]
+    EN --> Con["contact.html<br/>links, form, privacy statement"]
+    Root -.-> NF["404.html"]
+    KK -.same 5 pages.-> Home
+    RU -.same 5 pages.-> Home

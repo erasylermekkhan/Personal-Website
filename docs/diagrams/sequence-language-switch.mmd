@@ -1,0 +1,27 @@
+%% T3: sequence diagram - visitor opens the site and switches language
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant R as /index.html (root)
+    participant LS as localStorage
+    participant P as /<lang>/<page>.html
+    participant J as assets/main.js
+
+    V->>B: Open https://<subdomain>/
+    B->>R: GET /
+    R->>LS: getItem("lang")
+    alt saved language exists
+        LS-->>R: "kk" | "ru" | "en"
+    else no saved language
+        R->>B: navigator.languages
+        B-->>R: e.g. ["ru-RU","en"]
+        Note over R: first match of kk/ru/en, else "en"
+    end
+    R->>B: location.replace("/ru/index.html")
+    B->>P: GET /ru/index.html
+    P->>J: load (defer)
+    J->>LS: setItem("lang", "ru")
+    V->>P: Click "Қазақша" in language switcher
+    B->>P: GET /kk/index.html (same page, other language)
+    P->>J: load
+    J->>LS: setItem("lang", "kk")

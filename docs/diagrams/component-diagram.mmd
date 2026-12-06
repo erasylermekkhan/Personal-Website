@@ -1,0 +1,24 @@
+%% T3: component diagram - build time and run time
+flowchart LR
+    subgraph BuildTime["Build time (developer PC)"]
+        C["content/kk.json<br/>content/ru.json<br/>content/en.json"]
+        G["build.js<br/>(templates, esc, safeUrl)"]
+        S["src/css/style.css<br/>src/js/main.js<br/>src/.htaccess"]
+        T["tests/check.js<br/>AT-01..AT-13"]
+        C --> G
+        S --> G
+        G --> D["dist/<br/>index.html, 404.html<br/>kk/ ru/ en/ *.html<br/>assets/"]
+        D --> T
+    end
+    subgraph RunTime["Run time (InfinityFree, Apache, HTTPS)"]
+        H[".htaccess<br/>HTTPS redirect, 404, headers"]
+        W["Static HTML pages"]
+        A["assets/main.js<br/>menu, reveal, form validation"]
+        L[("localStorage<br/>lang only")]
+        M["Visitor's e-mail app<br/>(mailto:)"]
+        H --> W
+        W --> A
+        A --> L
+        A --> M
+    end
+    D -- "FTP / File Manager upload" --> H
