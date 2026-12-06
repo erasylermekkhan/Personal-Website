@@ -6,7 +6,7 @@ Five pages: index, education, activities, projects, contact, plus 404. No backen
 
 ## Commands
 - Build: `node build.js`
-- Test: `node tests/check.js` (must print `13/13 passed` before any release)
+- Test: `node tests/check.js` (must print `14/14 passed` before any release)
 
 ## Conventions
 - All visible text lives in `content/<lang>.json`. Never hard-code text in `build.js`, CSS or JS.

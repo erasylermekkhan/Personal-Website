@@ -3,8 +3,6 @@
   var root = document.documentElement;
   root.classList.add("js");
 
-  // Remember the language the visitor picked, so the root page sends them back to it.
-  try { localStorage.setItem("lang", root.lang); } catch (e) {}
 
   document.addEventListener("DOMContentLoaded", function () {
     // Mobile menu toggle.
@@ -15,7 +13,23 @@
         var open = nav.classList.toggle("open");
         toggle.setAttribute("aria-expanded", String(open));
       });
+      // Escape closes the open menu and returns focus to the button.
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && nav.classList.contains("open")) {
+          nav.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.focus();
+        }
+      });
     }
+
+    // Remember the language only when the visitor picks it in the switcher,
+    // so visiting the English-only 404 page does not overwrite their choice.
+    document.querySelectorAll("a[data-lang]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        try { localStorage.setItem("lang", a.dataset.lang); } catch (e) {}
+      });
+    });
 
     // Reveal-on-scroll animation.
     var items = document.querySelectorAll(".reveal");

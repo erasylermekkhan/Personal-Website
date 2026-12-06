@@ -106,6 +106,7 @@ blog, comments, server-side storage, analytics, paid hosting or domain.
 | 8 | Deployment to InfinityFree, HTTPS, 404 | US-08 | 2 |
 | 9 | Manual user test with another person, fixes | all | 2 |
 | 10 | Photo (optional), extra animations | — | backlog |
+| 11 | Replace 404 regex with a base-path parameter (review R-10) | — | backlog |
 
 ### Checkpoint log
 | Checkpoint | Date | Feedback | What changed |
@@ -215,7 +216,7 @@ Reused knowledge: Mermaid syntax for diagrams (documentation only, not shipped).
 ## T6. Testing, security and quality
 
 ### Tests
-Automated (`node tests/check.js`): AT-01 … AT-13 (see the script for exact checks).
+Automated (`node tests/check.js`): AT-01 … AT-14 (see the script for exact checks).
 
 Manual and deployed tests (fill in Result and Evidence):
 | ID | Test | Steps | Expected | Result | Evidence |
@@ -250,6 +251,7 @@ Manual and deployed tests (fill in Result and Evidence):
 | AC-09 | FR-10, NFR-04 | AT-07, MT-01 | TODO |
 | AC-10 | NFR-03 | AT-05, AT-06, MT-07, MT-08 | TODO |
 | AC-11 | FR-11, NFR-05 | AT-07, DT-01, DT-03 | TODO |
+| — | FR-04 | MT-01 (Activities page) | **Partially met**: hobbies and hackathon participation shown; no achievements yet (review R-12, not invented) |
 
 ### Security and dependability review
 | Area | Status |
@@ -269,6 +271,11 @@ Manual and deployed tests (fill in Result and Evidence):
 | D-01 | With JavaScript off, the mobile navigation was hidden and the Menu button did nothing | Code review during iteration 1 | Navigation hidden only when `.js` class is present (`style.css`) |
 | D-02 | On 768–1100 px screens the Russian menu wrapped unevenly ("Контакты" alone on a second line, languages stacked) | Browser check of /ru/ pages | From 768 px the navigation takes a full row under the name; pages left, languages right (`style.css`) |
 | D-03 | Empty Achievements / Extracurricular sections would show headings with no items | Content review | `build.js` skips a section when its list is empty |
+| D-04 | 404 page overwrote the saved language with English | Agentic review R-1 | Save language only on switcher click |
+| D-05 | CSP allowed inline scripts; no HSTS | Agentic review R-2, R-3 | Root script moved to file, CSP tightened, HSTS added, test AT-14 |
+| D-06 | Form/button borders below 3:1 contrast | Agentic review R-4 | New `--control` colour (≥ 3.14:1) |
+| D-07 | Language selector hidden in mobile menu | Agentic review R-5 | Always visible next to Menu button |
+| D-08 | Menu could not be closed with Escape | Agentic review R-6 | Escape closes and returns focus |
 
 ---
 
@@ -287,3 +294,4 @@ See `03_AI_Evidence` (`docs/ai-evidence/ai-log.md`).
 
 ### Reflection (400–600 words, written by the author)
 TODO
+

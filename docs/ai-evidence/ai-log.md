@@ -10,7 +10,7 @@ Full exact prompts and responses: export of the session transcript (attach as an
 | E-03 | TODO | Testing | TODO | | | | |
 | E-04 | TODO | Debugging | TODO | | | | |
 | E-05 | TODO | Refactoring | TODO | | | | |
-| E-06 | TODO | Agentic review | Asked an agent to review the code against requirements, security, accessibility and maintainability | Findings list | | | Each finding checked by me |
+| E-06 | 2026-12-06 | Agentic review | Asked a separate agent to review the code against requirements, security, accessibility and maintainability | 12 findings | One finding (R-3) partly wrong for this host | 6 accepted, 3 corrected, 3 rejected (see table below) | Each finding checked against code, the live site and computed contrast |
 
 ## Initial prompt (exact)
 > @"Lesson #14 - Software Engineering - TSIS #01.pdf" собщи когда потребуется мое решение
@@ -24,13 +24,26 @@ The assistant was given: the full assignment PDF (requirements), the repository 
 constraints (InfinityFree, no paid tools, three languages, privacy rules) and the relevant files for each change.
 
 ## Agentic code review (T7)
-| # | Suggestion | Decision | Reason and evidence |
+Date: 2026-12-06. Reviewer: a separate Claude Code sub-agent (general-purpose, Claude Opus 5.5), read-only, given the
+repository map, `docs/report.md` (requirements and acceptance criteria) and four review criteria: requirements,
+security, accessibility, maintainability. It returned 12 findings; each was checked before a decision.
+
+| # | Finding (short) | Decision | Reason and evidence |
 |---|---|---|---|
-| 1 | TODO | Accepted | |
-| 2 | TODO | Accepted | |
-| 3 | TODO | Accepted | |
-| 4 | TODO | Corrected | |
-| 5 | TODO | Rejected | |
+| R-1 | 404 page (always English) overwrites the saved language, breaking AC-04 | **Accepted** | Confirmed: `dist/404.html` has `lang="en"` and `main.js` saved `root.lang` on every load. Fix: language is saved only when a switcher link is clicked (`main.js`). |
+| R-2 | CSP allows `'unsafe-inline'` scripts everywhere, only the root page needs inline JS | **Accepted** | Confirmed in `.htaccess`. Root redirect moved to `assets/root.js`; CSP now `script-src 'self'`, unused `data:`/`mailto:` removed. New test AT-14 fails if any inline script/style appears. |
+| R-3 | Security headers missing on 404 responses (`Header set` vs `always`), no HSTS | **Corrected** | The 404 part was wrong for this host: a fetch of `/no-such-page` on the live site returned status 404 **with** CSP and X-Frame-Options. HSTS was indeed absent. Kept `Header always set` (harmless, more robust) and added `Strict-Transport-Security`. |
+| R-4 | Form-control borders 1.31:1 (light) / 1.26:1 (dark), below WCAG 1.4.11 3:1 | **Accepted** | Re-computed the ratios myself (same numbers). New `--control` colour: 3.59:1 / 3.14:1 on cards, 3.44:1 / 3.40:1 on page background. |
+| R-5 | On mobile the language selector is hidden inside the collapsed menu, contradicting FR-01 "visible" | **Accepted** | Confirmed in the 375 px screenshot. Language list moved out of `<nav>`, always visible next to the Menu button. |
+| R-6 | Mobile menu: no Escape, no focus return; button and nav share the label "Menu" | **Corrected** | Added Escape-to-close with focus back to the button (verified in browser: `aria-expanded` false, focus on button). Instead of the suggested focus trap, kept it simple; nav got its own translated label ("Main navigation" / "Основная навигация" / "Негізгі навигация"). |
+| R-7 | Reveal animation hides content until JS runs; form/privacy invisible but focusable | **Corrected** | Accepted the problem, but not the suggested inline `<head>` script (would break the new CSP). Removed the animation from the form and privacy section, and forced everything visible in print. |
+| R-8 | No automated test for form validation and root redirect | **Rejected** | A fake DOM test runner would add a lot of code to a 13-check script for two small functions. These are covered by documented manual tests MT-03, MT-05, MT-06 with evidence. AT-11 was extended to check `errMessage` too. |
+| R-9 | Weak tests: AT-09 matched page buttons, AT-12 did not scan built pages | **Accepted** | AT-09 now looks only inside `<nav>`; AT-12 also scans `root.js`, `.htaccess` and all built pages. |
+| R-10 | 404 page built with a fragile regex; localised 404 pages never served | **Rejected (backlog)** | Works and is covered by AT-07 (all links resolve) and DT-03. The localised 404 pages are reachable and tested; a refactor right before the deadline is a bigger risk than the benefit. |
+| R-11 | `LANGS`/`PAGES` duplicated in `build.js` and `tests/check.js` | **Rejected** | Two lists of 3 and 5 items. If they ever differ, AT-03 fails at once, so the duplication cannot go unnoticed; a shared config file adds indirection for no real gain. AGENTS.md already documents it. |
+| R-12 | FR-04 only partly met: no achievements listed | **Accepted (documentation)** | True. Nothing will be invented; traceability now marks FR-04 as partially met (hobbies and hackathon participation, no achievements yet). |
+
+Summary: 6 accepted, 3 corrected, 3 rejected. After the fixes: `node tests/check.js` → 14/14 passed; desktop and 375 px views re-checked in the browser.
 
 ## My evaluation
 TODO (written by the author)

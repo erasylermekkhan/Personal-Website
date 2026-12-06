@@ -6,6 +6,7 @@
     "role": "3rd-year Information Systems student, KBTU",
     "skip": "Skip to main content",
     "menu": "Menu",
+    "navLabel": "Main navigation",
     "langLabel": "Language",
     "footer": "Built as a Software Engineering TSIS #01 project. Code under the MIT licence.",
     "privacyLink": "Privacy"

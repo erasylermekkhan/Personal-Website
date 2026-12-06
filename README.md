@@ -7,7 +7,7 @@ and hosted on InfinityFree over HTTPS.
 
 ```
 node build.js          # content/*.json -> dist/
-node tests/check.js    # 13 automated checks (AT-01 ... AT-13), exit code 1 on failure
+node tests/check.js    # 14 automated checks (AT-01 ... AT-14), exit code 1 on failure
 python -m http.server 8765 --directory dist   # local preview at http://localhost:8765
 ```
 

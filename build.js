@@ -99,7 +99,7 @@ const bodies = {
           .join("")}
       </ul>
     </section>
-    <form id="contact-form" class="reveal" novalidate
+    <form id="contact-form" novalidate
       data-email="${esc(p.email)}" data-subject="${esc(p.form.subject)}"
       data-err-name="${esc(p.form.errName)}" data-err-message="${esc(p.form.errMessage)}" data-ok="${esc(p.form.ok)}">
       <label for="cf-name">${esc(p.form.name)}</label>
@@ -111,7 +111,7 @@ const bodies = {
       <button class="btn" type="submit">${esc(p.form.send)}</button>
       <p id="cf-status" class="status" role="status"></p>
     </form>
-    <section id="privacy" class="reveal" aria-labelledby="privacy-h">
+    <section id="privacy" aria-labelledby="privacy-h">
       <h2 id="privacy-h">${esc(p.privacyHeading)}</h2>
       <p>${esc(p.privacy)}</p>
     </section>`,
@@ -152,10 +152,10 @@ function layout(lang, page, prefix = "") {
   <a class="skip" href="#main">${esc(c.site.skip)}</a>
   <header class="site-header">
     <a class="brand" href="${prefix}index.html">${esc(c.site.name)}<span>${esc(c.site.role)}</span></a>
+    <ul class="langs" aria-label="${esc(c.site.langLabel)}">${langs}</ul>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">${esc(c.site.menu)}</button>
-    <nav id="site-nav" aria-label="${esc(c.site.menu)}">
+    <nav id="site-nav" aria-label="${esc(c.site.navLabel)}">
       <ul class="nav">${nav}</ul>
-      <ul class="langs" aria-label="${esc(c.site.langLabel)}">${langs}</ul>
     </nav>
   </header>
   <main id="main" tabindex="-1">${bodies[page](p)}
@@ -179,17 +179,7 @@ function rootIndex() {
   <title>${esc(content.en.site.name)}</title>
   <meta name="description" content="${esc(content.en.pages.index.description)}">
   <link rel="stylesheet" href="assets/style.css">
-  <script>
-    (function () {
-      var langs = ${JSON.stringify(LANGS)}, pick = null;
-      try { pick = localStorage.getItem("lang"); } catch (e) {}
-      if (langs.indexOf(pick) < 0) {
-        var nav = (navigator.languages || [navigator.language || "en"]).map(function (x) { return String(x).slice(0, 2); });
-        pick = nav.filter(function (x) { return langs.indexOf(x) >= 0; })[0] || "en";
-      }
-      location.replace(pick + "/index.html");
-    })();
-  </script>
+  <script src="assets/root.js"></script>
 </head>
 <body>
   <main id="main" class="lang-pick">

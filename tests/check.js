@@ -108,7 +108,7 @@ check("AT-08", "Language switcher on every page links to the same page in the ot
 check("AT-09", "Navigation lists all five main pages and marks the current one", () => {
   const out = [];
   for (const l of LANGS) for (const p of PAGES.filter((x) => x !== "404")) {
-    const h = read(pageFile(l, p));
+    const h = (read(pageFile(l, p)).match(/<nav[\s\S]*?<\/nav>/) || [""])[0]; // only the <nav>, not page buttons
     for (const t of PAGES.filter((x) => x !== "404")) if (!h.includes(`href="${t}.html"`)) out.push(`${l}/${p}: no nav link ${t}`);
     if (!h.includes(`href="${p}.html" aria-current="page"`)) out.push(`${l}/${p}: current page not marked`);
   }
@@ -130,13 +130,15 @@ check("AT-11", "Contact form has labels and translated validation messages", () 
     if (!h.includes('<label for="cf-name">') || !h.includes('<label for="cf-message">')) out.push(`${l}: missing label`);
     const f = content[l].pages.contact.form;
     if (!h.includes(`data-err-name="${f.errName}"`)) out.push(`${l}: errName not in page`);
+    if (!h.includes(`data-err-message="${f.errMessage}"`)) out.push(`${l}: errMessage not in page`);
   }
   return out;
 });
 
 check("AT-12", "No secrets or private data patterns in source and content", () => {
   const out = [];
-  const files = ["build.js", "src/js/main.js", ...LANGS.map((l) => `content/${l}.json`)];
+  const files = ["build.js", "src/js/main.js", "src/js/root.js", "src/.htaccess", ...LANGS.map((l) => `content/${l}.json`),
+    ...LANGS.flatMap((l) => PAGES.map((p) => path.relative(ROOT, pageFile(l, p))))];
   const bad = [
     [/\+?7[\s-]?\(?7\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}/, "phone number"],
     [/\b\d{12}\b/, "12-digit ID (IIN?)"],
@@ -155,6 +157,17 @@ check("AT-13", "External links open safely (rel=noopener)", () => {
     for (const a of read(pageFile(l, p)).match(/<a [^>]*target="_blank"[^>]*>/g) || []) {
       if (!/rel="noopener noreferrer"/.test(a)) out.push(`${l}/${p}: ${a}`);
     }
+  }
+  return out;
+});
+
+check("AT-14", "No inline scripts or styles (CSP forbids them)", () => {
+  const out = [];
+  const files = [path.join(DIST, "index.html"), path.join(DIST, "404.html"), ...LANGS.flatMap((l) => PAGES.map((p) => pageFile(l, p)))];
+  for (const f of files) {
+    const h = read(f);
+    if (/<script(?![^>]*\ssrc=)[^>]*>/.test(h)) out.push(`${path.relative(DIST, f)}: inline <script>`);
+    if (/\sstyle="|<style[\s>]/.test(h)) out.push(`${path.relative(DIST, f)}: inline style`);
   }
   return out;
 });
