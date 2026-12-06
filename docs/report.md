@@ -199,7 +199,7 @@ Reused knowledge: Mermaid syntax for diagrams (documentation only, not shipped).
 
 ## T4. Vibe-coded implementation
 - Initial prompt and first usable output: `docs/ai-evidence/ai-log.md`, exchange E-01.
-- Repository: TODO link. Meaningful commits per iteration (see `git log`).
+- Repository: https://github.com/erasylermekkhan/Personal-Website . Meaningful commits per iteration (see `git log`).
 - `README.md` and `AGENTS.md` describe scope, commands, conventions and acceptance criteria.
 - Clean-up after generation: no dependencies to remove; placeholders are marked `TODO` and blocked by AT-02;
   no secrets (AT-12); fabricated content: none, all personal facts supplied by the author.
