@@ -1,0 +1,140 @@
+{
+  "lang": "en",
+  "langName": "English",
+  "site": {
+    "name": "Yerasyl Yermekkhan",
+    "role": "3rd-year Information Systems student, KBTU",
+    "skip": "Skip to main content",
+    "menu": "Menu",
+    "langLabel": "Language",
+    "footer": "Built as a Software Engineering TSIS #01 project. Code under the MIT licence.",
+    "privacyLink": "Privacy"
+  },
+  "nav": {
+    "index": "Home",
+    "education": "Education",
+    "activities": "Activities",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "pages": {
+    "404": {
+      "title": "Page not found",
+      "description": "Page not found.",
+      "heading": "Page not found",
+      "text": "This page does not exist. Use the menu or go back home.",
+      "back": "Back to home"
+    },
+    "index": {
+      "title": "Home",
+      "description": "Personal website of Yerasyl Yermekkhan, Information Systems student at KBTU.",
+      "heading": "Hi, I am Yerasyl",
+      "intro": "I am a third-year Information Systems student at KBTU. I write code in Python and Go, work with databases, and I am learning how to build software together with AI agents.",
+      "ctaProjects": "See my projects",
+      "ctaContact": "Get in touch",
+      "plansHeading": "Plans",
+      "plans": [
+        "Start taking freelance development orders.",
+        "Build my own software product, launch it and keep developing it."
+      ]
+    },
+    "education": {
+      "title": "Education",
+      "description": "Education of Yerasyl Yermekkhan: KBTU, Information Systems.",
+      "heading": "Education",
+      "universityHeading": "University",
+      "university": "Kazakh-British Technical University (KBTU)",
+      "major": "School of Information Technology and Engineering, Information Systems",
+      "years": "2024 – 2028",
+      "schoolHeading": "High school",
+      "school": "KTL lyceum, Taraz",
+      "schoolYears": "graduated in 2024",
+      "subjectsHeading": "Completed subjects",
+      "subjects": [
+        {
+          "name": "Algorithms and Data Structures",
+          "text": "How to write fast and memory-efficient code and choose suitable, fast methods for a task."
+        },
+        {
+          "name": "Programming Principles",
+          "text": "The basic skills of programming."
+        },
+        {
+          "name": "Software Engineering",
+          "text": "How to write prompts, work with AI assistants and agents, and create skills for them."
+        }
+      ]
+    },
+    "activities": {
+      "title": "Activities",
+      "description": "Hobbies and interests of Yerasyl Yermekkhan.",
+      "heading": "Interests and activities",
+      "hobbiesHeading": "Hobbies",
+      "hobbies": [
+        "Football",
+        "Video games"
+      ],
+      "achievementsHeading": "Achievements",
+      "achievements": [],
+      "extraHeading": "Extracurricular activities",
+      "extra": [
+        {
+          "name": "BeeOne IT hackathon",
+          "text": "Took part in an IT hackathon organised by BeeOne."
+        }
+      ]
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Skills and projects of Yerasyl Yermekkhan.",
+      "heading": "Projects and skills",
+      "skillsHeading": "Skills",
+      "skills": [
+        "Python",
+        "Go",
+        "Databases",
+        "Working with AI agents"
+      ],
+      "projectsHeading": "Selected projects",
+      "items": [
+        {
+          "name": "GolangSIS",
+          "text": "Individual Go project for the Golang Application Development course: an HTTP API that processes text tasks with a worker pool and bounded queue, context timeouts, graceful shutdown and unit tests.",
+          "link": "https://github.com/erasylermekkhan/GolangSIS"
+        },
+        {
+          "name": "This personal website",
+          "text": "A static three-language website built with an AI coding agent. I set the requirements, gave the content, reviewed the generated code and tested the result.",
+          "link": ""
+        }
+      ],
+      "linkLabel": "Source code"
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "How to contact Yerasyl Yermekkhan.",
+      "heading": "Contact",
+      "intro": "The fastest way to reach me is the form below. It opens your own e-mail app; nothing is stored on this site.",
+      "linksHeading": "Professional links",
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/erasylermekkhan"
+        }
+      ],
+      "form": {
+        "name": "Your name",
+        "message": "Message",
+        "send": "Open e-mail",
+        "errName": "Please enter your name (2–60 characters).",
+        "errMessage": "Please write a message (10–1000 characters).",
+        "ok": "Your e-mail app should open now. If it does not, write to the address above.",
+        "subject": "Message from personal website"
+      },
+      "email": "y_yermekkhan@kbtu.kz",
+      "emailLabel": "E-mail",
+      "privacyHeading": "Privacy statement",
+      "privacy": "This site uses no cookies, analytics or trackers and does not collect any data. The contact form only prepares an e-mail in your own mail app. I publish only information I chose to share: no address, phone number, grades or documents."
+    }
+  }
+}
