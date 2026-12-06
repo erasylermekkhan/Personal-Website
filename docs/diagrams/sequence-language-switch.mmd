@@ -2,7 +2,7 @@
 sequenceDiagram
     actor V as Visitor
     participant B as Browser
-    participant R as /index.html (root)
+    participant R as /index.html + root.js
     participant LS as localStorage
     participant P as /<lang>/<page>.html
     participant J as assets/main.js
@@ -17,11 +17,9 @@ sequenceDiagram
         B-->>R: e.g. ["ru-RU","en"]
         Note over R: first match of kk/ru/en, else "en"
     end
-    R->>B: location.replace("/ru/index.html")
+    R->>B: location.replace("/ru/index.html")  (assets/root.js)
     B->>P: GET /ru/index.html
-    P->>J: load (defer)
-    J->>LS: setItem("lang", "ru")
+    P->>J: load (defer): menu, animation, form
     V->>P: Click "Қазақша" in language switcher
+    J->>LS: setItem("lang", "kk")  (only on a switcher click, so the English 404 page never overwrites it)
     B->>P: GET /kk/index.html (same page, other language)
-    P->>J: load
-    J->>LS: setItem("lang", "kk")

@@ -177,11 +177,11 @@ DESKTOP (≥ 768 px)                                  MOBILE (< 768 px)
 A static site generator written in plain Node.js (`build.js`, ~200 lines, no dependencies) reads three JSON content
 files and writes 15 language pages + 3 localised 404 pages + a root page + a site-wide 404 into `dist/`.
 `dist/` is uploaded to InfinityFree. At run time there is no server code: Apache serves files, `.htaccess`
-forces HTTPS and sets headers, and `main.js` adds the mobile menu, scroll animation and form validation.
+forces HTTPS and sets headers, `root.js` picks the language on the root page, and `main.js` adds the mobile menu, scroll animation, form validation and saves the language when the visitor clicks the switcher.
 
 - **Page structure:** shared layout (header with brand, nav, language list; main; footer) + one body template per page.
 - **Navigation:** five links in the header on every page, current page marked with `aria-current="page"`.
-- **Language switching:** each language has its own folder (`/kk/`, `/ru/`, `/en/`) with the same file names, so the switcher simply links `../<other>/<same page>.html`. The root page picks a language from `localStorage` or the browser.
+- **Language switching:** each language has its own folder (`/kk/`, `/ru/`, `/en/`) with the same file names, so the switcher simply links `../<other>/<same page>.html`. The root page picks a language from `localStorage` (set only when the visitor clicks a language) or the browser.
 - **Storage:** only `localStorage["lang"]`. No cookies, no database. The contact form uses `mailto:`.
 
 ### Design decisions and trade-offs
