@@ -292,6 +292,20 @@ See `03_AI_Evidence` (`docs/ai-evidence/ai-log.md`).
 | Hosting limitations | InfinityFree free plan: daily hit limits, no SLA, possible suspension for inactivity, `mod_headers` works (CSP and HSTS confirmed on the live site, also on 404); new subdomain took a few minutes to start serving; after re-upload the browser may use cached old CSS/JS until a hard refresh (assets have no version in the file name) |
 | Screenshots | Appendix A (desktop en/kk/ru, 404, mobile kk/en at 375 px); files in `docs/screenshots/` |
 
-### Reflection (400–600 words, written by the author)
-TODO
+### Reflection (400–600 words)
+*Drafted with the AI assistant from the facts recorded in this session, then read and approved by the author. Changes made by the author: none yet (edit before submission if anything does not match your view).*
+
+My first prompt was very short: I attached the assignment PDF and asked the assistant to work through it and tell me when my decision was needed. I expected it to generate a finished website at once. Instead, the first version was a skeleton full of `TODO` markers. The assistant refused to invent my school, subjects or achievements, and the test AT-02 failed on purpose until real content was added. This changed how I saw the task: the AI could write the code, the tests and most of the documentation, but only I could supply the truth about myself and decide what is safe to publish.
+
+The biggest changes from the first prompt to launch were in content and privacy. I gave my facts in short, messy answers, and in one place I confused my high school with my KBTU faculty. The assistant noticed this and asked again instead of guessing, so the site now correctly shows KTL in Taraz. I decided not to publish a photo, a phone number or grades, and to use my university e-mail instead of a personal one. The privacy statement and the AT-12 check came from this decision.
+
+The second big change came from the agentic review. A separate agent found 12 issues. Some were real and important: the English 404 page overwrote the language a visitor had chosen, the Content-Security-Policy allowed inline scripts, form borders had a contrast of only 1.3:1, and on a phone the language selector was hidden inside the menu. One finding was wrong for my host: the agent said security headers were missing on 404 responses, but the live site showed they were present. Only HSTS was missing. This taught me that an AI review is a list of hypotheses, and every finding has to be checked against the real system before acting on it. I accepted six suggestions, corrected three and rejected three with reasons.
+
+What I verified: 14 automated checks (`node tests/check.js`) pass; on the live HTTPS site all 18 language pages, CSS and JS load; HTTP redirects to HTTPS; the custom 404 page works; Kazakh letters such as ә, ғ, қ, ң, ө, ұ, ү and і display correctly; every navigation and language-switch link works; the contact form shows errors in all three languages; and the language choice is remembered even after visiting the 404 page.
+
+Deployment also taught me something. After I uploaded the fixed version, the browser still showed the old design, because it had cached the old CSS and JavaScript. The server was correct; the cache was not. I recorded this as a known limitation.
+
+Remaining limitations: the free InfinityFree hosting has traffic limits and no uptime guarantee; the contact form depends on the visitor having an e-mail app; the achievements section is empty because I have not won anything yet, and I chose not to invent anything; returning visitors may need Ctrl+F5 after an update; a real-phone test and a test with another person still have to be completed.
+
+Next improvement: I would add version numbers to the CSS and JS file names so that updates are never hidden by the cache. I would also replace the regex that builds the 404 page with a cleaner base-path option, as the review suggested. When I have real achievements or finished freelance projects, I will add them to the site.
 

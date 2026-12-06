@@ -46,4 +46,11 @@ security, accessibility, maintainability. It returned 12 findings; each was chec
 Summary: 6 accepted, 3 corrected, 3 rejected. After the fixes: `node tests/check.js` → 14/14 passed; desktop and 375 px views re-checked in the browser.
 
 ## My evaluation
-TODO (written by the author)
+*Drafted with the AI assistant from this session's record and approved by the author.*
+
+The AI assistant was most useful for structure and speed: in one evening it produced a working generator, 14 automated
+checks, the report skeleton, diagrams and a deployment package. It was least able to help with facts about me, and it handled
+that correctly by leaving `TODO` markers and asking follow-up questions instead of inventing content. Its mistakes were real
+but checkable: one review finding (R-3) was wrong for my host, a script it wrote broke a test regex, and its first headless
+screenshots of the mobile layout were cut off. In each case the evidence (live headers, a failing test, a screenshot)
+showed the problem, so I learned not to trust any AI output that I have not verified on the real system.
