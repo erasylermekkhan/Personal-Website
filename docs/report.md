@@ -221,13 +221,13 @@ Automated (`node tests/check.js`): AT-01 … AT-14 (see the script for exact che
 Manual and deployed tests (fill in Result and Evidence):
 | ID | Test | Steps | Expected | Result | Evidence |
 |---|---|---|---|---|---|
-| MT-01 | Navigation | Click every nav link on every page in en | Correct page, current item highlighted | TODO | screenshot |
-| MT-02 | Language switching | On Education (en) click Қазақша, then Русский | Same page in kk, then ru | TODO | |
+| MT-01 | Navigation | Click every nav link on every page in en | Correct page, current item highlighted | Pass, live site, 2026-12-06 (run in browser by the AI assistant): all 75 nav links on 15 pages ×3 languages return 200; current page marked on every page | script output in AI evidence |
+| MT-02 | Language switching | On Education (en) click Қазақша, then Русский | Same page in kk, then ru | Pass, live site, 2026-12-06 (run in browser by the AI assistant): all 30 switcher links open the same page with the correct `lang` | script output in AI evidence |
 | MT-03 | Language memory | Choose a language in the switcher, open a 404 page, then the root URL | Home in the chosen language | Pass on live site after v1.1 (chose ru → /no-such-page → / opened /ru/index.html) | localStorage `lang=ru` |
 | MT-04 | Mobile layout | DevTools 375×812 and a real phone, all pages | No horizontal scroll, menu works | Emulated 375×812 on live site: pass (page width 375 = viewport). Real phone: TODO | screenshot /en/projects.html |
-| MT-05 | Form validation | Submit empty form in each language | Errors in that language, focus on first error | ru: pass (errors in Russian, focus on name field). kk, en: TODO | |
+| MT-05 | Form validation | Submit empty form in each language | Errors in that language, focus on first error | Pass, live site, 2026-12-06 (run in browser by the AI assistant): kk, ru, en show errors in the page language, focus on name field | e.g. kk: "Атыңызды енгізіңіз (2–60 таңба)." |
 | MT-06 | Form success | Valid name + message | Mail app opens with subject and text | TODO | |
-| MT-07 | Keyboard | Tab through Home | Skip link first, visible focus everywhere | TODO | |
+| MT-07 | Keyboard | Tab through Home | Pass, live site, 2026-12-06 (run in browser by the AI assistant): first Tab = "Skip to main content" (visible at top), next Tab = name link with solid outline | |
 | MT-08 | Accessibility audit | Lighthouse Accessibility on 3 pages | Score ≥ 90 | TODO | |
 | MT-09 | Browsers | Chrome, Firefox, Edge (+ Safari/phone if possible) | Same look and behaviour | TODO | |
 | MT-10 | Reduced motion | OS "reduce motion" on | No animation | TODO | |
@@ -240,17 +240,17 @@ Manual and deployed tests (fill in Result and Evidence):
 ### Traceability
 | AC | Requirement | Test(s) | Result |
 |---|---|---|---|
-| AC-01 | FR-02, NFR-02 | AT-09, MT-01 | TODO |
-| AC-02 | FR-03 | AT-02, MT-01 | TODO |
-| AC-03 | FR-08, NFR-08 | AT-01, AT-04, AT-08, MT-02, DT-02 | TODO |
-| AC-04 | FR-09 | MT-03 | TODO |
-| AC-05 | NFR-01 | AT-10, MT-04 | TODO |
-| AC-06 | FR-05 | AT-13, MT-01 | TODO |
-| AC-07 | FR-07, NFR-03 | AT-11, MT-05 | TODO |
+| AC-01 | FR-02, NFR-02 | AT-09, MT-01 | Pass |
+| AC-02 | FR-03 | AT-02, MT-01 | Pass (3 subjects) |
+| AC-03 | FR-08, NFR-08 | AT-01, AT-04, AT-08, MT-02, DT-02 | Pass |
+| AC-04 | FR-09 | MT-03 | Pass (after fix D-04) |
+| AC-05 | NFR-01 | AT-10, MT-04 | Pass in emulation; real phone pending |
+| AC-06 | FR-05 | AT-13, MT-01 | Pass |
+| AC-07 | FR-07, NFR-03 | AT-11, MT-05 | Pass |
 | AC-08 | FR-07 | MT-06 | TODO |
-| AC-09 | FR-10, NFR-04 | AT-07, MT-01 | TODO |
-| AC-10 | NFR-03 | AT-05, AT-06, MT-07, MT-08 | TODO |
-| AC-11 | FR-11, NFR-05 | AT-07, DT-01, DT-03 | TODO |
+| AC-09 | FR-10, NFR-04 | AT-07, MT-01 | Pass |
+| AC-10 | NFR-03 | AT-05, AT-06, MT-07, MT-08 | Pass (AT, MT-07); MT-08 pending |
+| AC-11 | FR-11, NFR-05 | AT-07, DT-01, DT-03 | Pass |
 | — | FR-04 | MT-01 (Activities page) | **Partially met**: hobbies and hackathon participation shown; no achievements yet (review R-12, not invented) |
 
 ### Security and dependability review
@@ -290,7 +290,7 @@ See `03_AI_Evidence` (`docs/ai-evidence/ai-log.md`).
 | Release tag | `v1.0` |
 | Launch date | 2026-12-06 |
 | Hosting limitations | InfinityFree free plan: daily hit limits, no SLA, possible suspension for inactivity, `mod_headers` works (CSP and HSTS confirmed on the live site, also on 404); new subdomain took a few minutes to start serving; after re-upload the browser may use cached old CSS/JS until a hard refresh (assets have no version in the file name) |
-| Screenshots | TODO: desktop and mobile, each language |
+| Screenshots | Appendix A (desktop en/kk/ru, 404, mobile kk/en at 375 px); files in `docs/screenshots/` |
 
 ### Reflection (400–600 words, written by the author)
 TODO
