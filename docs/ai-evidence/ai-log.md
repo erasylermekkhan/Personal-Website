@@ -1,15 +1,15 @@
 # 03_AI_Evidence: AI-use record
 
 Tool: Claude Code (Claude desktop app, Code tab). Model: Claude Opus 5.5 (`claude-opus-5-5`).
-Full exact prompts and responses: export of the session transcript (attach as an appendix to `03_AI_Evidence.pdf`).
+Full exact prompts and responses: see the appendix at the end of this document (exported session transcript).
 
 | ID | Date | Phase | Prompt summary | Output used | Problems found | Changes made | Verification |
 |---|---|---|---|---|---|---|---|
 | E-01 | 2026-12-06 | Planning + implementation | Gave the assignment PDF (Lesson #14, TSIS #01) and asked the assistant to work through it and stop when a decision of mine is needed | Project structure, `build.js`, content JSON with `TODO` markers, CSS, JS, `.htaccess`, `tests/check.js`, docs | Mobile menu hidden without JS (D-01); assistant could not know personal facts, so it left `TODO`s instead of inventing them | CSS fix for D-01 | `node tests/check.js`: 12/13 pass (AT-02 fails on TODO by design); browser check of kk pages at 375 px and desktop |
-| E-02 | TODO | Content | Gave my real facts (education, subjects, hobbies, projects, contacts) | Filled `content/*.json` in three languages | TODO | TODO | AT-02 passes; I reviewed every kk/ru/en string |
-| E-03 | TODO | Testing | TODO | | | | |
-| E-04 | TODO | Debugging | TODO | | | | |
-| E-05 | TODO | Refactoring | TODO | | | | |
+| E-02 | 2026-12-06 | Content (prompts 3–4) | Gave my real facts in Russian: major, subjects, hobbies, skills, plans; then school (KTL, Taraz), years, two more subjects, KBTU e-mail, GitHub, GolangSIS, BeeOne hackathon | `content/*.json` filled in kk/ru/en; GolangSIS description written from its README | My answer about the "school" was the KBTU faculty, not the high school; the assistant noticed and asked again. Empty achievements section | Asked follow-up questions instead of guessing; empty sections are hidden (D-03) | AT-02 passes (no TODO); GitHub links checked (HTTP 200); I read the texts |
+| E-03 | 2026-12-06 | Testing (prompts 9, 11) | "Готово, проверь": check the deployed site | DT-01…DT-04 run in the browser on the live HTTPS URL: all 18 pages, assets, 404, HTTP→HTTPS, Kazakh letters, headers, 375 px layout | None on first deploy; after the v1.1 upload the browser first showed cached old files | Re-checked with cache bypassed; cache note added to limitations | Results recorded in T6 with evidence |
+| E-04 | 2026-12-06 | Debugging | Russian menu wrapped badly; new test AT-14 failed on every page; headless phone screenshots cut off | Fixes in `style.css`; regex fixed in `tests/check.js`; screenshots taken through Chrome DevTools device emulation | AT-14 failure was caused by a broken regex (a `` turned into a control character by a script), not by the pages | D-02 fixed; regex rewritten as `\ssrc=`; mobile screenshots retaken at true 375 px | 14/14 checks; screenshots in `docs/screenshots/` |
+| E-05 | 2026-12-06 | Refactoring (prompt 10) | Apply the accepted review findings | Inline root script moved to `assets/root.js`; language list moved out of `<nav>`; new `--control` colour; language saved only on click; tests AT-09/11/12 strengthened, AT-14 added | Suggested inline `<head>` script for R-7 would break the new CSP | Used a CSP-compatible alternative (R-7 corrected) | Built, 14/14 checks, re-checked locally and on the live site after upload |
 | E-06 | 2026-12-06 | Agentic review | Asked a separate agent to review the code against requirements, security, accessibility and maintainability | 12 findings | One finding (R-3) partly wrong for this host | 6 accepted, 3 corrected, 3 rejected (see table below) | Each finding checked against code, the live site and computed contrast |
 
 ## Initial prompt (exact)
